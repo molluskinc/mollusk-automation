@@ -1,0 +1,18 @@
+{
+	"url": "/v1/parcels/{{encodeURL(parameters.parcel_id)}}",
+	"method": "GET",
+	"response": {
+		"output": {
+			"parcel_id": "{{body.parcel.parcel_id}}",
+			"mollusk_parcel_id": "{{body.parcel.mollusk_parcel_id}}",
+			"county_fips": "{{body.parcel.county_fips}}",
+			"tolerance_m": "{{body.parcel.tolerance_m}}",
+			"geometry": "{{body.parcel.geometry}}",
+			"buildings": "{{body.parcel.buildings}}",
+			"request_id": "{{body.request_id}}",
+			"data_version": "{{body.data_version}}",
+			"code_version": "{{body.code_version}}",
+			"attribution": "{{body.attribution}}"
+		}
+	}
+}

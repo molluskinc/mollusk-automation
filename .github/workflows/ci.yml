@@ -1,0 +1,66 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  n8n:
+    name: n8n (lint, build, test)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: n8n
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: n8n/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - name: Package contents
+        run: npm pack --dry-run
+
+  zapier:
+    name: zapier (schema, tests)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: zapier
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: zapier/package-lock.json
+      - run: npm ci
+      - run: npm run validate
+      - run: npm test
+
+  make:
+    name: make (schemas, tests)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: make
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: make/package-lock.json
+      - run: npm ci
+      - run: npm test

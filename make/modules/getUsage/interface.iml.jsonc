@@ -1,0 +1,32 @@
+[
+	{
+		"name": "plan",
+		"type": "text",
+		"label": "Plan"
+	},
+	{
+		"name": "records_used",
+		"type": "integer",
+		"label": "Records used"
+	},
+	{
+		"name": "records_limit",
+		"type": "integer",
+		"label": "Records limit"
+	},
+	{
+		"name": "records_remaining",
+		"type": "integer",
+		"label": "Records remaining"
+	},
+	{
+		"name": "resets",
+		"type": "date",
+		"label": "Resets"
+	},
+	{
+		"name": "note",
+		"type": "text",
+		"label": "Note"
+	}
+]

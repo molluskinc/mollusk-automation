@@ -1,0 +1,14 @@
+[
+	{
+		"label": "Geocoding",
+		"modules": ["geocodeAddress", "reverseGeocode", "getParcel"]
+	},
+	{
+		"label": "Account",
+		"modules": ["getUsage"]
+	},
+	{
+		"label": "Other",
+		"modules": ["makeApiCall"]
+	}
+]

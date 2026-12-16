@@ -1,0 +1,145 @@
+[
+	{
+		"name": "code",
+		"type": "text",
+		"label": "Code"
+	},
+	{
+		"name": "accuracy",
+		"type": "text",
+		"label": "Accuracy"
+	},
+	{
+		"name": "lat",
+		"type": "number",
+		"label": "Latitude"
+	},
+	{
+		"name": "lon",
+		"type": "number",
+		"label": "Longitude"
+	},
+	{
+		"name": "confidence",
+		"type": "number",
+		"label": "Confidence"
+	},
+	{
+		"name": "distance_m",
+		"type": "number",
+		"label": "Distance (m)"
+	},
+	{
+		"name": "county_fips",
+		"type": "text",
+		"label": "County FIPS"
+	},
+	{
+		"name": "parcel_id",
+		"type": "text",
+		"label": "Parcel ID"
+	},
+	{
+		"name": "mollusk_parcel_id",
+		"type": "text",
+		"label": "Mollusk parcel ID"
+	},
+	{
+		"name": "address",
+		"type": "collection",
+		"label": "Address",
+		"spec": [
+			{
+				"name": "formatted",
+				"type": "text",
+				"label": "Formatted"
+			},
+			{
+				"name": "house_number",
+				"type": "text",
+				"label": "House number"
+			},
+			{
+				"name": "street",
+				"type": "text",
+				"label": "Street"
+			},
+			{
+				"name": "unit",
+				"type": "text",
+				"label": "Unit"
+			},
+			{
+				"name": "city",
+				"type": "text",
+				"label": "City"
+			},
+			{
+				"name": "state",
+				"type": "text",
+				"label": "State"
+			},
+			{
+				"name": "zip",
+				"type": "text",
+				"label": "ZIP"
+			}
+		]
+	},
+	{
+		"name": "corrections",
+		"type": "array",
+		"label": "Corrections",
+		"spec": {
+			"type": "collection",
+			"spec": [
+				{
+					"name": "field",
+					"type": "text",
+					"label": "Field"
+				},
+				{
+					"name": "from",
+					"type": "text",
+					"label": "From"
+				},
+				{
+					"name": "to",
+					"type": "text",
+					"label": "To"
+				}
+			]
+		}
+	},
+	{
+		"name": "notes",
+		"type": "array",
+		"label": "Notes",
+		"spec": {
+			"type": "text"
+		}
+	},
+	{
+		"name": "request_id",
+		"type": "text",
+		"label": "Request ID"
+	},
+	{
+		"name": "data_version",
+		"type": "text",
+		"label": "Data version"
+	},
+	{
+		"name": "code_version",
+		"type": "text",
+		"label": "Code version"
+	},
+	{
+		"name": "attribution",
+		"type": "array",
+		"label": "Attribution",
+		"spec": {
+			"type": "text"
+		}
+	}
+]

@@ -1,0 +1,93 @@
+{
+	"fileVersion": 1,
+	"generalCodeFiles": {
+		"base": "general/base.iml.jsonc",
+		"common": "general/common.json",
+		"readme": "general/readme.md",
+		"groups": "general/groups.json"
+	},
+	"components": {
+		"connection": {
+			"molluskApiKey": {
+				"label": "Mollusk Geocoder",
+				"connectionType": "basic",
+				"codeFiles": {
+					"communication": "connections/molluskApiKey/api.iml.jsonc",
+					"params": "connections/molluskApiKey/parameters.iml.jsonc",
+					"common": "connections/molluskApiKey/common.json"
+				}
+			}
+		},
+		"webhook": {},
+		"module": {
+			"geocodeAddress": {
+				"label": "Geocode an Address",
+				"description": "Finds the latitude and longitude of a US address, with its parcel when known. Each call is one record of your plan.",
+				"moduleType": "action",
+				"connection": "molluskApiKey",
+				"codeFiles": {
+					"communication": "modules/geocodeAddress/api.iml.jsonc",
+					"mappableParams": "modules/geocodeAddress/parameters.iml.jsonc",
+					"interface": "modules/geocodeAddress/interface.iml.jsonc",
+					"samples": "modules/geocodeAddress/samples.iml.jsonc"
+				},
+				"actionCrud": "read"
+			},
+			"reverseGeocode": {
+				"label": "Reverse Geocode",
+				"description": "Finds the nearest US address to a latitude and longitude. Each call is one record of your plan.",
+				"moduleType": "action",
+				"connection": "molluskApiKey",
+				"codeFiles": {
+					"communication": "modules/reverseGeocode/api.iml.jsonc",
+					"mappableParams": "modules/reverseGeocode/parameters.iml.jsonc",
+					"interface": "modules/reverseGeocode/interface.iml.jsonc",
+					"samples": "modules/reverseGeocode/samples.iml.jsonc"
+				},
+				"actionCrud": "read"
+			},
+			"getParcel": {
+				"label": "Get a Parcel",
+				"description": "Gets the boundary and the buildings of a parcel by the Parcel ID of a geocode answer. One record of your plan.",
+				"moduleType": "action",
+				"connection": "molluskApiKey",
+				"codeFiles": {
+					"communication": "modules/getParcel/api.iml.jsonc",
+					"mappableParams": "modules/getParcel/parameters.iml.jsonc",
+					"interface": "modules/getParcel/interface.iml.jsonc",
+					"samples": "modules/getParcel/samples.iml.jsonc"
+				},
+				"actionCrud": "read"
+			},
+			"getUsage": {
+				"label": "Get Usage",
+				"description": "Gets the records used and left this month. Not counted.",
+				"moduleType": "action",
+				"connection": "molluskApiKey",
+				"codeFiles": {
+					"communication": "modules/getUsage/api.iml.jsonc",
+					"mappableParams": "modules/getUsage/parameters.iml.jsonc",
+					"interface": "modules/getUsage/interface.iml.jsonc",
+					"samples": "modules/getUsage/samples.iml.jsonc"
+				},
+				"actionCrud": "read"
+			},
+			"makeApiCall": {
+				"label": "Make an API Call",
+				"description": "Performs an arbitrary authorized API call.",
+				"moduleType": "universal",
+				"connection": "molluskApiKey",
+				"codeFiles": {
+					"communication": "modules/makeApiCall/api.iml.jsonc",
+					"mappableParams": "modules/makeApiCall/parameters.iml.jsonc",
+					"interface": "modules/makeApiCall/interface.iml.jsonc",
+					"samples": "modules/makeApiCall/samples.iml.jsonc"
+				}
+			}
+		},
+		"rpc": {},
+		"function": {},
+		"endpoint": {}
+	},
+	"origins": []
+}

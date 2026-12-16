@@ -1,0 +1,20 @@
+{
+	"url": "https://geocoder.mollusk.io/v1/usage",
+	"method": "GET",
+	"headers": {
+		"Authorization": "Bearer {{parameters.apiKey}}",
+		"Accept": "application/json"
+	},
+	"response": {
+		"metadata": {
+			"type": "text",
+			"value": "{{body.plan}}"
+		},
+		"error": {
+			"message": "[{{statusCode}}] {{ifempty(body.error.message, 'The key could not be checked.')}} ({{ifempty(body.error.code, 'unknown')}})"
+		}
+	},
+	"log": {
+		"sanitize": ["request.headers.authorization"]
+	}
+}

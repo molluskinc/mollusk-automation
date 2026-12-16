@@ -1,0 +1,59 @@
+{
+	"name": "n8n-nodes-mollusk",
+	"version": "0.1.0",
+	"description": "n8n community node for the Mollusk Geocoder API: geocode US addresses, find the address at a coordinate, and get a parcel's boundary and buildings.",
+	"license": "MIT",
+	"homepage": "https://geocoder.mollusk.io/docs",
+	"keywords": [
+		"n8n-community-node-package",
+		"geocoding",
+		"reverse-geocoding",
+		"address",
+		"parcel",
+		"mollusk"
+	],
+	"author": {
+		"name": "Mollusk, Inc.",
+		"email": "info@mollusk.io"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/molluskinc/mollusk-automation.git",
+		"directory": "n8n"
+	},
+	"scripts": {
+		"build": "n8n-node build",
+		"build:watch": "tsc --watch",
+		"dev": "n8n-node dev",
+		"lint": "n8n-node lint",
+		"lint:fix": "n8n-node lint --fix",
+		"test": "npm run build && node --test test/*.test.js",
+		"release": "n8n-node release",
+		"prepublishOnly": "n8n-node prerelease"
+	},
+	"files": [
+		"dist",
+		"!dist/tsconfig.tsbuildinfo",
+		"!dist/**/*.map"
+	],
+	"n8n": {
+		"n8nNodesApiVersion": 1,
+		"strict": true,
+		"credentials": [
+			"dist/credentials/MolluskGeocoderApi.credentials.js"
+		],
+		"nodes": [
+			"dist/nodes/MolluskGeocoder/MolluskGeocoder.node.js"
+		]
+	},
+	"devDependencies": {
+		"@n8n/node-cli": "1.6.4",
+		"eslint": "9.39.4",
+		"prettier": "3.8.3",
+		"release-it": "21.2.0",
+		"typescript": "5.9.3"
+	},
+	"peerDependencies": {
+		"n8n-workflow": "*"
+	}
+}

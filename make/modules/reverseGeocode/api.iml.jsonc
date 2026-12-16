@@ -1,0 +1,31 @@
+{
+	"url": "/v1/reverse",
+	"method": "POST",
+	"body": {
+		"lat": "{{parameters.lat}}",
+		"lon": "{{parameters.lon}}",
+		"inside_parcel": "{{if(parameters.inside_parcel, true, undefined)}}"
+	},
+	"type": "json",
+	"response": {
+		"output": {
+			"code": "{{body.result.code}}",
+			"accuracy": "{{body.result.accuracy}}",
+			"lat": "{{body.result.lat}}",
+			"lon": "{{body.result.lon}}",
+			"confidence": "{{body.result.confidence}}",
+			"distance_m": "{{body.result.distance_m}}",
+			"county_fips": "{{body.result.county_fips}}",
+			"parcel_id": "{{body.result.parcel_id}}",
+			"mollusk_parcel_id": "{{body.result.mollusk_parcel_id}}",
+			"address": "{{body.result.address}}",
+			"corrections": "{{body.result.corrections}}",
+			"notes": "{{body.result.notes}}",
+			"candidates": "{{body.result.candidates}}",
+			"request_id": "{{body.request_id}}",
+			"data_version": "{{body.data_version}}",
+			"code_version": "{{body.code_version}}",
+			"attribution": "{{body.attribution}}"
+		}
+	}
+}

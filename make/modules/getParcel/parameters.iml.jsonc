@@ -1,0 +1,9 @@
+[
+	{
+		"name": "parcel_id",
+		"type": "text",
+		"label": "Parcel ID",
+		"required": true,
+		"help": "The Parcel ID of a Geocode an Address or Reverse Geocode answer."
+	}
+]

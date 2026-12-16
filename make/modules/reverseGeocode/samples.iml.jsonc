@@ -1,0 +1,26 @@
+{
+	"code": "OK",
+	"accuracy": "nearest_address",
+	"lat": 30.000203,
+	"lon": -139.998951,
+	"confidence": 0.8,
+	"county_fips": "99001",
+	"parcel_id": "99001.12-0034",
+	"mollusk_parcel_id": "mp_01jb2x",
+	"address": {
+		"house_number": "10",
+		"street": "Main St",
+		"city": "Springfield",
+		"state": "ZZ",
+		"zip": "00001",
+		"formatted": "10 Main St, Springfield, ZZ 00001"
+	},
+	"corrections": [],
+	"request_id": "0123456789abcdef01234568",
+	"data_version": "2026m12d",
+	"code_version": "0.1.0",
+	"attribution": [
+		"Public parcel, building footprint and address data"
+	],
+	"distance_m": 0
+}

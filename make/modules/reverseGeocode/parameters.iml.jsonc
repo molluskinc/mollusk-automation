@@ -1,0 +1,29 @@
+[
+	{
+		"name": "lat",
+		"type": "number",
+		"label": "Latitude",
+		"required": true,
+		"validate": {
+			"min": -90,
+			"max": 90
+		}
+	},
+	{
+		"name": "lon",
+		"type": "number",
+		"label": "Longitude",
+		"required": true,
+		"validate": {
+			"min": -180,
+			"max": 180
+		}
+	},
+	{
+		"name": "inside_parcel",
+		"type": "boolean",
+		"label": "Inside parcel",
+		"default": false,
+		"help": "Answer with an address of the parcel at the point, and that parcel, when there is one."
+	}
+]

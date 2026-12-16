@@ -1,0 +1,9 @@
+[
+	{
+		"name": "apiKey",
+		"type": "password",
+		"label": "API Key",
+		"help": "An API key from your Mollusk Geocoder dashboard at https://geocoder.mollusk.io. A test key (mgk_test_...) answers from sample data and is never counted.",
+		"required": true
+	}
+]

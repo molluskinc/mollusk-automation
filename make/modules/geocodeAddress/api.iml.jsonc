@@ -1,0 +1,36 @@
+{
+	"url": "/v1/geocode",
+	"method": "POST",
+	"body": {
+		"address": "{{if(parameters.inputMode = 'oneLine', parameters.address, undefined)}}",
+		"street": "{{if(parameters.inputMode = 'parts', parameters.street, undefined)}}",
+		"unit": "{{ifempty(parameters.unit, undefined)}}",
+		"city": "{{ifempty(parameters.city, undefined)}}",
+		"county": "{{ifempty(parameters.county, undefined)}}",
+		"state": "{{ifempty(parameters.state, undefined)}}",
+		"zip": "{{ifempty(parameters.zip, undefined)}}",
+		"candidate_id": "{{if(parameters.inputMode = 'candidate', parameters.candidate_id, undefined)}}"
+	},
+	"type": "json",
+	"response": {
+		"output": {
+			"code": "{{body.result.code}}",
+			"accuracy": "{{body.result.accuracy}}",
+			"lat": "{{body.result.lat}}",
+			"lon": "{{body.result.lon}}",
+			"confidence": "{{body.result.confidence}}",
+			"distance_m": "{{body.result.distance_m}}",
+			"county_fips": "{{body.result.county_fips}}",
+			"parcel_id": "{{body.result.parcel_id}}",
+			"mollusk_parcel_id": "{{body.result.mollusk_parcel_id}}",
+			"address": "{{body.result.address}}",
+			"corrections": "{{body.result.corrections}}",
+			"notes": "{{body.result.notes}}",
+			"candidates": "{{body.result.candidates}}",
+			"request_id": "{{body.request_id}}",
+			"data_version": "{{body.data_version}}",
+			"code_version": "{{body.code_version}}",
+			"attribution": "{{body.attribution}}"
+		}
+	}
+}

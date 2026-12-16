@@ -1,0 +1,35 @@
+{
+	"baseUrl": "https://geocoder.mollusk.io",
+	"headers": {
+		"Authorization": "Bearer {{connection.apiKey}}",
+		"Accept": "application/json"
+	},
+	"response": {
+		"error": {
+			"message": "[{{statusCode}}] {{ifempty(body.error.message, 'The API answered without a message.')}} ({{ifempty(body.error.code, 'unknown')}}, request {{ifempty(body.error.request_id, headers['x-request-id'])}})",
+			"401": {
+				"message": "[401] {{body.error.message}} ({{body.error.code}}). Check the API key of this connection.",
+				"type": "InvalidAccessTokenError"
+			},
+			"403": {
+				"message": "[403] {{body.error.message}} ({{body.error.code}}). Check the API key of this connection.",
+				"type": "InvalidAccessTokenError"
+			},
+			"402": {
+				"message": "[402] {{body.error.message}} ({{body.error.code}})",
+				"type": "OutOfSpaceError"
+			},
+			"429": {
+				"message": "[429] {{body.error.message}} ({{body.error.code}})",
+				"type": "RateLimitError"
+			},
+			"503": {
+				"message": "[503] {{body.error.message}} ({{body.error.code}})",
+				"type": "ConnectionError"
+			}
+		}
+	},
+	"log": {
+		"sanitize": ["request.headers.authorization"]
+	}
+}

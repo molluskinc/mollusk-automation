@@ -1,0 +1,16 @@
+{
+  "name": "mollusk-geocoder-make",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Make custom app definition for the Mollusk Geocoder API (local development layout of the Make Apps SDK).",
+  "license": "MIT",
+  "author": "Mollusk, Inc.",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "validate": "node scripts/validate.js"
+  },
+  "devDependencies": {
+    "ajv": "8.17.1",
+    "jsonc-parser": "3.3.1"
+  }
+}

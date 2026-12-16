@@ -1,0 +1,44 @@
+# Publishes n8n/ (n8n-nodes-mollusk) to npm with provenance, as n8n requires for
+# verified community nodes. Runs only when the owner pushes a tag n8n-vX.Y.Z.
+# Setup and steps: n8n/README.md, "Publishing (owner)".
+name: n8n publish
+
+on:
+  push:
+    tags:
+      - 'n8n-v*.*.*'
+
+jobs:
+  publish:
+    name: Publish n8n-nodes-mollusk to npm
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+    defaults:
+      run:
+        working-directory: n8n
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: n8n/package-lock.json
+          registry-url: https://registry.npmjs.org
+
+      - name: Tag matches package.json
+        run: |
+          want="n8n-v$(node -p "require('./package.json').version")"
+          if [ "$GITHUB_REF_NAME" != "$want" ]; then
+            echo "Tag $GITHUB_REF_NAME does not match package.json ($want)"; exit 1
+          fi
+
+      - run: npm ci
+      - run: npm test
+
+      - name: Release (lint, build, npm publish with provenance)
+        run: npm run release
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

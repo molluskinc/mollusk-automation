@@ -1,0 +1,106 @@
+[
+	{
+		"name": "inputMode",
+		"type": "select",
+		"label": "Input",
+		"required": true,
+		"default": "oneLine",
+		"options": [
+			{
+				"label": "One line",
+				"value": "oneLine",
+				"nested": [
+					{
+						"name": "address",
+						"type": "text",
+						"label": "Address",
+						"required": true,
+						"help": "The whole address in one line, such as `10 Main St, Springfield, ZZ 00001`. A ZIP or a city and state alone answers at its centre."
+					},
+					{
+						"name": "unit",
+						"type": "text",
+						"label": "Unit",
+						"help": "Returned as given, never matched. At most 40 bytes."
+					},
+					{
+						"name": "city",
+						"type": "text",
+						"label": "City"
+					},
+					{
+						"name": "county",
+						"type": "text",
+						"label": "County",
+						"help": "The county name (with state) or its 5-digit FIPS code."
+					},
+					{
+						"name": "state",
+						"type": "text",
+						"label": "State",
+						"help": "The two-letter code or the name."
+					},
+					{
+						"name": "zip",
+						"type": "text",
+						"label": "ZIP"
+					}
+				]
+			},
+			{
+				"label": "Parts",
+				"value": "parts",
+				"nested": [
+					{
+						"name": "street",
+						"type": "text",
+						"label": "Street",
+						"required": true,
+						"help": "House number and street."
+					},
+					{
+						"name": "unit",
+						"type": "text",
+						"label": "Unit",
+						"help": "Returned as given, never matched. At most 40 bytes."
+					},
+					{
+						"name": "city",
+						"type": "text",
+						"label": "City"
+					},
+					{
+						"name": "county",
+						"type": "text",
+						"label": "County",
+						"help": "The county name (with state) or its 5-digit FIPS code."
+					},
+					{
+						"name": "state",
+						"type": "text",
+						"label": "State",
+						"help": "The two-letter code or the name."
+					},
+					{
+						"name": "zip",
+						"type": "text",
+						"label": "ZIP"
+					}
+				]
+			},
+			{
+				"label": "Candidate ID",
+				"value": "candidate",
+				"nested": [
+					{
+						"name": "candidate_id",
+						"type": "text",
+						"label": "Candidate ID",
+						"required": true,
+						"help": "From the candidates of an AMBIGUOUS answer."
+					}
+				]
+			}
+		]
+	}
+]
