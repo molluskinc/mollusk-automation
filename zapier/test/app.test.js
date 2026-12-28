@@ -29,6 +29,7 @@ const ok = {
   confidence: 0.85,
   county_fips: '99001',
   parcel_id: '99001.12-0034',
+  h3: '8f364267116ab74',
   address: { house_number: '10', street: 'Main St', city: 'Springfield', state: 'ZZ', zip: '00001', formatted: '10 Main St, Springfield, ZZ 00001' },
   corrections: [],
 };
@@ -43,6 +44,19 @@ afterAll(() => nock.enableNetConnect());
 describe('app definition', () => {
   it('passes the Zapier schema', () => {
     expect(schemaTools.validateApp(schemaTools.prepareApp(App))).toEqual([]);
+  });
+
+  it('has h3 as the last output field and in the sample of every answer step', () => {
+    const steps = [App.creates.geocode_address, App.creates.reverse_geocode, App.searches.find_address];
+    for (const step of steps) {
+      const keys = step.operation.outputFields.map((f) => f.key);
+      expect(keys[keys.length - 1]).toBe('h3');
+      expect(keys.filter((k) => k === 'h3')).toHaveLength(1);
+      expect(step.operation.sample.h3).toMatch(/^[0-9a-f]{15}$/);
+    }
+    // fields that were there keep their places
+    const reverseKeys = App.creates.reverse_geocode.operation.outputFields.map((f) => f.key);
+    expect(reverseKeys.slice(-2)).toEqual(['distance_m', 'h3']);
   });
 });
 
@@ -78,6 +92,7 @@ describe('Geocode Address', () => {
     });
     expect(result.code).toBe('OK');
     expect(result.lat).toBe(30.000203);
+    expect(result.h3).toBe('8f364267116ab74');
     expect(result.address.formatted).toBe('10 Main St, Springfield, ZZ 00001');
     expect(result.data_version).toBe('2026m12d');
     expect(result.attribution_text).toBe('Public parcel, building footprint and address data; Example notice');
@@ -136,6 +151,7 @@ describe('Reverse Geocode', () => {
       inputData: { lat: '30.00018', lon: '-139.99896', inside_parcel: 'true' },
     });
     expect(result.accuracy).toBe('inside_parcel');
+    expect(result.h3).toBe('8f364267116ab74');
 
     nock(API).post('/v1/reverse', { lat: 30.5, lon: -97.1 }).reply(200, answer(ok));
     await appTester(App.creates.reverse_geocode.operation.perform, {

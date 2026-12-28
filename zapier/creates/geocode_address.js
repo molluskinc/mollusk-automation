@@ -1,7 +1,7 @@
 'use strict';
 
 const { BASE_URL, buildGeocodeBody, flatten } = require('../lib/common');
-const { geocodeInputFields, answerOutputFields, sampleAnswer } = require('../lib/fields');
+const { geocodeInputFields, answerOutputFields, h3OutputField, sampleAnswer } = require('../lib/fields');
 
 const perform = async (z, bundle) => {
   const response = await z.request({
@@ -24,6 +24,6 @@ module.exports = {
     inputFields: geocodeInputFields,
     perform,
     sample: sampleAnswer,
-    outputFields: answerOutputFields,
+    outputFields: [...answerOutputFields, h3OutputField],
   },
 };

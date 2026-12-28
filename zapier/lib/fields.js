@@ -41,6 +41,10 @@ const answerOutputFields = [
   { key: 'attribution_text', label: 'Attribution' },
 ];
 
+// New output fields go after the existing ones, last in each step.
+// h3: the H3 cell (resolution 15) of the point, 15 lower-case hex digits; absent without a point.
+const h3OutputField = { key: 'h3', label: 'H3 Cell' };
+
 const sampleAnswer = {
   code: 'OK',
   accuracy: 'rooftop',
@@ -50,6 +54,7 @@ const sampleAnswer = {
   county_fips: '99001',
   parcel_id: '99001.12-0034',
   mollusk_parcel_id: 'mp_01jb2x',
+  h3: '8f364267116ab74',
   address: {
     house_number: '10',
     street: 'Main St',
@@ -66,4 +71,4 @@ const sampleAnswer = {
   attribution_text: 'Public parcel, building footprint and address data',
 };
 
-module.exports = { geocodeInputFields, answerOutputFields, sampleAnswer };
+module.exports = { geocodeInputFields, answerOutputFields, h3OutputField, sampleAnswer };

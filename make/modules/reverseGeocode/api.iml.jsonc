@@ -25,7 +25,8 @@
 			"request_id": "{{body.request_id}}",
 			"data_version": "{{body.data_version}}",
 			"code_version": "{{body.code_version}}",
-			"attribution": "{{body.attribution}}"
+			"attribution": "{{body.attribution}}",
+			"h3": "{{body.result.h3}}"
 		}
 	}
 }

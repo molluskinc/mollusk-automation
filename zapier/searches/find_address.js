@@ -1,7 +1,7 @@
 'use strict';
 
 const { BASE_URL, buildGeocodeBody, flatten } = require('../lib/common');
-const { geocodeInputFields, answerOutputFields, sampleAnswer } = require('../lib/fields');
+const { geocodeInputFields, answerOutputFields, h3OutputField, sampleAnswer } = require('../lib/fields');
 
 // As Geocode Address, but a search: an answer without a point (NO_MATCH,
 // AMBIGUOUS, UNSUPPORTED, BAD_ADDRESS) is "not found", so a Zap can branch on it.
@@ -30,6 +30,6 @@ module.exports = {
     inputFields: geocodeInputFields,
     perform,
     sample: sampleAnswer,
-    outputFields: answerOutputFields,
+    outputFields: [...answerOutputFields, h3OutputField],
   },
 };

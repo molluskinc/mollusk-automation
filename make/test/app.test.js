@@ -63,3 +63,15 @@ test('the universal module only reaches paths under the base URL', () => {
   // so no host (or protocol-relative "//host") can come from the user.
   assert.equal(api.url, "/{{replace(parameters.url, '/^\\/+/', '')}}");
 });
+
+test('geocode and reverse give h3 as their last output field, mapped from the answer', () => {
+  for (const id of ['geocodeAddress', 'reverseGeocode']) {
+    const output = code(id, 'communication').response.output;
+    const keys = Object.keys(output);
+    assert.equal(keys[keys.length - 1], 'h3', `${id}: h3 is appended, not inserted`);
+    assert.equal(output.h3, '{{body.result.h3}}');
+    const iface = code(id, 'interface');
+    assert.deepEqual(iface[iface.length - 1], { name: 'h3', type: 'text', label: 'H3 cell' });
+    assert.match(code(id, 'samples').h3, /^[0-9a-f]{15}$/);
+  }
+});
