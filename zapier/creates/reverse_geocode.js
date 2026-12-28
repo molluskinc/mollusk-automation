@@ -1,7 +1,7 @@
 'use strict';
 
 const { BASE_URL, buildReverseBody, flatten } = require('../lib/common');
-const { answerOutputFields, sampleAnswer } = require('../lib/fields');
+const { answerOutputFields, h3OutputField, sampleAnswer } = require('../lib/fields');
 
 const perform = async (z, bundle) => {
   const response = await z.request({
@@ -34,6 +34,6 @@ module.exports = {
     ],
     perform,
     sample: { ...sampleAnswer, accuracy: 'nearest_address', distance_m: 0 },
-    outputFields: [...answerOutputFields, { key: 'distance_m', label: 'Distance (m)', type: 'number' }],
+    outputFields: [...answerOutputFields, { key: 'distance_m', label: 'Distance (m)', type: 'number' }, h3OutputField],
   },
 };

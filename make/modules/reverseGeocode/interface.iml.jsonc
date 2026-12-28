@@ -141,5 +141,10 @@
 		"spec": {
 			"type": "text"
 		}
+	},
+	{
+		"name": "h3",
+		"type": "text",
+		"label": "H3 cell"
 	}
 ]
